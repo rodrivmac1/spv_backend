@@ -55,8 +55,8 @@ public class ProductoController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarProductoLogico(@PathVariable Long id) {
-        productoService.eliminacionLogica(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<ProductoResponseDTO> eliminarOActivarProducto(@PathVariable Long id) {
+        ProductoResponseDTO productoActualizado = productoService.eliminacionLogica(id);
+        return ResponseEntity.ok(productoActualizado);
     }
 }

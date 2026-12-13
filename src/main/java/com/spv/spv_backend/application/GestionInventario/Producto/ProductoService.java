@@ -94,12 +94,13 @@ public class ProductoService {
     }
 
     @Transactional
-    public void eliminacionLogica(Long id) {
+    public ProductoResponseDTO eliminacionLogica(Long id) {
         Producto existente = productoRepositoryPort.findById(id)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + id));
-        
-        existente.setEstado(false);
-        productoRepositoryPort.save(existente);
+
+        existente.setEstado(!existente.getEstado());
+        Producto actualizado = productoRepositoryPort.save(existente);
+        return mapToResponse(actualizado);
     }
 
     private ProductoResponseDTO mapToResponse(Producto dom) {
